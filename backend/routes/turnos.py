@@ -1,5 +1,4 @@
 import uuid
-import hashlib
 from datetime import datetime
 
 from flask import Blueprint, Response, jsonify, request
@@ -179,14 +178,7 @@ def reservar_turno_endpoint():
     if error is not None:
         return jsonify({"error": error}), 400
 
-    semilla = (
-        f"TURNO-{id_turno}-PACIENTE-{id_paciente}-"
-        f"{datetime.now().isoformat()}-{uuid.uuid4().hex}"
-    )
-
-    codigo_qr_hash = hashlib.sha256(
-        semilla.encode("utf-8")
-    ).hexdigest()
+    codigo_qr_hash = uuid.uuid4().hex[:8]   # ej: "3f2a9b1c"
 
     resultado = reservar_turno(
         id_turno=id_turno,
