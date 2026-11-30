@@ -18,7 +18,7 @@
 		{% if not proximos and not anteriores %}
 		<p>Todavía no tenés turnos.</p>
 		<ul class="actions special">
-			<li><a href="/reservar_turno" class="button primary">Reservar turno</a></li>
+			<li><a href="{{ url_for('reservar_turno.reservar_pantalla') }}" class="button primary">Reservar turno</a></li>
 		</ul>
 		{% endif %}
 
@@ -41,8 +41,9 @@
 					{% endif %}
 				</div>
 				<div class="col-4 col-12-narrower">
-					<img class="qr" src="{{ url_for('turnos.imagen_qr', id_turno=turno.id_turno) }}" alt="Código QR del turno del {{ turno.fecha_hora_texto }}" />
-					<p class="qr-ayuda">Mostrá este código en recepción al llegar.</p>
+   					 <img class="qr" src="{{ url_for('turnos.imagen_qr', id_turno=turno.id_turno) }}" alt="Código QR del turno del {{ turno.fecha_hora_texto }}" />
+   					 <p class="qr-ayuda">Mostrá este código en recepción al llegar.</p>
+   					 <p class="qr-token">Código: <code>{{ turno.token_qr }}</code></p>
 				</div>
 			</div>
 		</section>
