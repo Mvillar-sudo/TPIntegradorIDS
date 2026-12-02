@@ -19,9 +19,9 @@ Backend y frontend en Flask, base de datos MySQL con SQL escrito a mano (sin ORM
 
 ### Pruebas en el frontend:
 - **Iniciar sesión**: Ir a `/login` con cualquiera de los usuarios de prueba (contraseña: `Prueba1234`).
-- **Check-in y Sala de espera**: Iniciar sesión como recepcionista (`ana@test.com`) o admin (`maria@test.com`) e ingresar a `/recepcion/`.
+- **Check-in y Sala de espera**: Iniciar sesión como recepcionista (`recepcionista@test.com`) o admin (`admin@test.com`) e ingresar a `/recepcion/`.
   - Códigos QR de prueba para registrar llegada: `qr_valido_123` y `qr_confirmado_456`.
-- **Reservar un turno**: usar `pedro@test.com`, que no tiene turnos (Juan y Laura ya tienen uno activo con cada médico y el sistema no deja reservar un segundo turno activo con el mismo médico). Los seeds dejan 6 turnos disponibles para mañana y pasado; Carlos y Jose tienen uno a las 09:00 de mañana, para probar el solapamiento de horario.
+- **Reservar un turno**: usar `paciente3@test.com`, que no tiene turnos (`paciente1@test.com` y `paciente2@test.com` ya tienen uno activo con cada médico y el sistema no deja reservar un segundo turno activo con el mismo médico). Los seeds dejan 6 turnos disponibles para mañana y pasado; `medico1@test.com` y `medico2@test.com` tienen uno a las 09:00 de mañana, para probar el solapamiento de horario.
 
 - **Escáner de QR con la cámara** (recepción): el navegador solo deja usar la cámara si el frontend se abre desde `http://127.0.0.1:3000`, `localhost` o `https`. Desde otra dirección (por ejemplo la IP de la compu, abierta desde un celular) la cámara se bloquea y hay que cargar el código a mano.
 
@@ -31,13 +31,15 @@ Los carga `database/seeds.sql`. Todos tienen la contraseña `Prueba1234`. **Solo
 
 | Email | Rol |
 |---|---|
-| maria@test.com | admin |
-| ana@test.com | recepcionista |
-| carlos@test.com | médico (Cardiología) |
-| jose@test.com | médico (Dermatología) |
-| juan@test.com | paciente |
-| laura@test.com | paciente (tiene turnos con los dos médicos) |
-| pedro@test.com | paciente (sin turnos: sirve para probar la reserva) |
+| admin@test.com | admin |
+| recepcionista@test.com | recepcionista |
+| medico1@test.com | médico (Cardiología) |
+| medico2@test.com | médico (Dermatología) |
+| medico3@test.com | médico (Pediatría) |
+| medico4@test.com | médico (Traumatología) |
+| paciente1@test.com | paciente |
+| paciente2@test.com | paciente (tiene turnos con los dos médicos) |
+| paciente3@test.com | paciente (sin turnos: sirve para probar la reserva) |
 
 Para loguearse: `POST /api/v1/auth/login` con `{"email": "...", "password": "Prueba1234"}`. Devuelve un token que se manda en el encabezado `Authorization: Bearer <token>`.
 
